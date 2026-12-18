@@ -2,7 +2,7 @@
 
 Part 2 of the Frontend Developer Intern assignment. One app that holds Projects, Clients, Finance, Hiring and Sales, with a small design system and two screens built only from it.
 
-Live: 
+Live: Live: https://vaisnavimishra.github.io/Frontend-work-two/
 ## What is in it
 
 **Navigation**
