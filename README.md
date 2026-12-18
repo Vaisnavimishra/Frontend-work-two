@@ -1,58 +1,45 @@
-# Frontend assignment: "What do I do first?"
+# Hearth: five tools, one home
 
-This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
+Part 2 of the Frontend Developer Intern assignment. One app that holds Projects, Clients, Finance, Hiring and Sales, with a small design system and two screens built only from it.
 
-![The starting screen](docs/starting-screen.png)
+Live: 
+## What is in it
 
-All names, clients and brands in this repo are made up.
+**Navigation**
+- Home, plus Projects, Clients, Finance, Hiring and Sales in the sidebar.
+- A "View as" switch shows how it looks for someone who uses only some tools. Editor sees 2 of 5 (Projects, Clients). Accounts sees 3 of 5 (Clients, Finance, Sales). Everyone sees all 5. Home follows the chosen view, and the sidebar says "2 of 5 tools shown".
+- The orange number next to a tool is the count of items waiting on us.
+- On a phone, the sidebar becomes a top bar with a scrollable tool list.
 
-## Your task
+**Design system** (`#/design`)
+- Colour, type scale (Fraunces for headings, Hanken Grotesk for text), spacing scale, and 8 components: button, input, status tag, table row, card, tabs, alert and empty state.
+- Every screen uses only these tokens and components.
 
-**1. Decide what matters (in your notes).** Write down the 3 questions a person opening this screen at 10 am most wants answered.
+**Screen 1: Home** (`#/home`)
+- What needs attention today across all tools, in two columns: "Waiting on us" and "Waiting on the client".
+- Overdue items come first in each column, with "N days late" in red. An alert at the top says how many are overdue.
 
-**2. Redesign the screen so each of those questions can be answered in under 5 seconds.** You may remove, group, hide behind a click, or reorder anything. You may not drop information the person needs.
+**Screen 2: Before the client call** (open a client from Clients)
+- The last thing the client said is the first thing on the page: the message, who said it, when and on which channel. No scrolling needed.
+- Below it, everything we have for that client from all tools (projects, finance, sales, hiring), split into "Waiting on us" and "Waiting on the client". Tabs filter by tool.
 
-**3. Build it here.** Change this page in place: HTML/CSS/JS, or move it to React or any framework you like. It must:
+## Design decisions
+- One colour pair carries the main idea on every screen: orange means waiting on us, blue means waiting on the client. It is never used for anything else.
+- The last client message is a quote in large type with a blue edge, so it is the first thing seen on the call page.
+- Overdue is shown with text ("3 days late") and not by colour alone.
+- Light and dark themes, both with enough contrast for text and tags.
 
-- work on a laptop screen and a phone screen, in light and dark themes
-- read the real data from `data/` (filters must work on the data, not on a hard-coded mockup)
-- show three states: normal, empty (no data), and overloaded (5x the normal data)
+## Sample data
+All data is made up and lives at the top of `app.js`: 3 clients and 14 items. Each item has a tool, a client (or none for internal work), who we are waiting on, a due date and a short note. "Today" is fixed at 18 Dec 2026 so overdue is always calculated the same way.
 
-**Time:** about 5 hours in total. Take up to 5 days.
+## Not built
+Login, real data, and adding or editing items. The focus was navigation, the design system and the two screens.
 
-**AI tools are allowed.** Add a short note on how you used them.
-
-## Run it
-
-No install needed. From this folder:
-
-```bash
-python3 -m http.server 8000
-# or: npx serve .
+## Run
 ```
+python3 -m http.server 8000
+```
+Then open http://localhost:8000
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
-
-## The data
-
-- `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).
-- `data/people-and-clients.json`: who the initials belong to, and each client's brands.
-
-You may add fields if your design needs them; say which and why.
-
-## How to submit
-
-1. Click **Use this template** (or fork) to make your own copy, and work there. Please don't open pull requests against this repo.
-2. Commit as you go: we read your commit history to see how the design changed.
-3. Deploy it (Vercel, Netlify or GitHub Pages) and send us:
-   - the link to your repo
-   - the live link
-   - a short note (max 1 page): your 3 questions, and what you removed, grouped and moved, and why.
-
-## What we look at
-
-- **Clarity and hierarchy:** the 3 questions are answerable at a glance; late work is obvious without reading.
-- **What you cut or grouped, and why:** clear reasons tied to what the person needs.
-- **Built page quality:** the live link works on phone and laptop, with real data and both themes.
-- **States and real data:** empty and overloaded states handled well.
-- **Consistency:** the same spacing, type sizes and colours throughout.
+## How I used AI
+I used Claude to help plan the structure (the five tools, the role view and the two screens) and to write the first version of the HTML, CSS and JavaScript. [Write here what you checked, changed or fixed by hand, for example the colours, the sample data, or any bug you found while testing.] I tested both themes, the phone layout and all three "View as" options myself, and deployed on GitHub Pages.
